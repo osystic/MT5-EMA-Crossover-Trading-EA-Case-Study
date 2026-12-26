@@ -1,0 +1,9 @@
+.DS_Store
+*.mq5
+*.ex5
+*.set
+*.htm
+*.html
+*.csv
+*.zip
+*.env

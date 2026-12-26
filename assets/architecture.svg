@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162844"/>
+      <stop offset="100%" stop-color="#101e33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="14" fill="url(#bg)"/>
+  <text x="36" y="44" fill="#38bdf8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">OSYSTIC · METATRADER 5 ENGINEERING ARCHITECTURE</text>
+  <text x="36" y="72" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Dual-Phase EMA Crossover Expert Advisor — Causal Execution Pipeline</text>
+
+  <!-- Stage 1: Market Feed & Sync -->
+  <rect x="36" y="106" width="205" height="128" rx="10" fill="url(#cardBlue)" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="52" y="132" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1. BAR &amp; EMA SYNC</text>
+  <text x="52" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Attached _Symbol / _Period</text>
+  <text x="52" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Closed Candles Only (shift ≥ 1)</text>
+  <text x="52" y="196" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Timestamp-Locked CopyBuffer</text>
+  <text x="52" y="216" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Zero look-ahead / Zero repaint</text>
+
+  <!-- Stage 2: Equality-Safe Cross Detector -->
+  <rect x="274" y="106" width="205" height="128" rx="10" fill="url(#cardBlue)" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="290" y="132" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2. CROSSOVER DETECTOR</text>
+  <text x="290" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Native Fast / Slow EMA</text>
+  <text x="290" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Scale-Aware Epsilon Guard</text>
+  <text x="290" y="196" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Strict-Side Hysteresis</text>
+  <text x="290" y="216" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Prevents EMA-equality false crosses</text>
+
+  <!-- Stage 3: Dual Independent FSMs -->
+  <rect x="512" y="106" width="205" height="128" rx="10" fill="url(#cardBlue)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="528" y="132" fill="#4ade80" font-family="system-ui, sans-serif" font-size="11" font-weight="700">3. INDEPENDENT FSMs</text>
+  <text x="528" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• BUY 4-State Machine</text>
+  <text x="528" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• SELL Exact Inverse FSM</text>
+  <text x="528" y="196" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Sweep + Wick/Body Validator</text>
+  <text x="528" y="216" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Phase-parity restart persistence</text>
+
+  <!-- Stage 4: Risk & Execution Engine -->
+  <rect x="750" y="106" width="174" height="128" rx="10" fill="url(#cardBlue)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="766" y="132" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700">4. RISK &amp; EXECUTION</text>
+  <text x="766" y="156" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• OrderCalcProfit Lots</text>
+  <text x="766" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Spread-Adjusted SL</text>
+  <text x="766" y="196" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Stops &amp; Margin Gates</text>
+  <text x="766" y="216" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Hedging &amp; Netting safe</text>
+
+  <!-- Arrows -->
+  <line x1="241" y1="170" x2="270" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="479" y1="170" x2="508" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="717" y1="170" x2="746" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Hardening Layer -->
+  <rect x="36" y="268" width="888" height="136" rx="10" fill="#0f1d32" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="56" y="296" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.0">PRODUCTION RELIABILITY &amp; BROKER SAFETY LAYER</text>
+
+  <rect x="56" y="314" width="198" height="72" rx="8" fill="#162844" stroke="#26476f"/>
+  <text x="70" y="338" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Restart Persistence</text>
+  <text x="70" y="357" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Account + Symbol + TF +</text>
+  <text x="70" y="373" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Magic FNV-1a GlobalVars</text>
+
+  <rect x="272" y="314" width="198" height="72" rx="8" fill="#162844" stroke="#26476f"/>
+  <text x="286" y="338" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Gap &amp; Catch-Up Safety</text>
+  <text x="286" y="357" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Missed bars update FSM</text>
+  <text x="286" y="373" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">with zero stale execution</text>
+
+  <rect x="488" y="314" width="198" height="72" rx="8" fill="#162844" stroke="#26476f"/>
+  <text x="502" y="338" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Retcode Classification</text>
+  <text x="502" y="357" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">FILLED / REJECTED /</text>
+  <text x="502" y="373" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">UNCERTAIN duplicate guard</text>
+
+  <rect x="704" y="314" width="200" height="72" rx="8" fill="#162844" stroke="#26476f"/>
+  <text x="718" y="338" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Multi-Broker Compatibility</text>
+  <text x="718" y="357" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">FOK/IOC/RETURN auto-detect</text>
+  <text x="718" y="373" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Tick-size &amp; step flooring</text>
+</svg>
